@@ -8,3 +8,11 @@ description = "SigmaOS vpn-pia component inspired by Linux Mint / Omarchy / Arch
 [lib]
 name = "sigmaos_vpn_pia"
 path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[[bin]]
+name = "sigmaos-vpn"
+path = "src/main.rs"
