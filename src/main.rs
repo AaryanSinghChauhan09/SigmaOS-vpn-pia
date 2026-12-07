@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -86,8 +88,13 @@ fn main() {
                 let m = load();
                 for n in m.names() {
                     let p = m.get(n).map_err(|e| e.to_string())?;
-                    println!("{} [{}] {}{}", n, format!("{:?}", p.kind).to_lowercase(),
-                        p.config_path, if p.autoconnect { " [autoconnect]" } else { "" });
+                    println!(
+                        "{} [{}] {}{}",
+                        n,
+                        format!("{:?}", p.kind).to_lowercase(),
+                        p.config_path,
+                        if p.autoconnect { " [autoconnect]" } else { "" }
+                    );
                 }
                 if m.names().is_empty() {
                     println!("(no profiles)");

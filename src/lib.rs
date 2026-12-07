@@ -78,7 +78,11 @@ pub struct VpnProfile {
 }
 
 impl VpnProfile {
-    pub fn new(name: impl Into<String>, kind: VpnKind, config_path: impl Into<String>) -> Result<Self, VpnError> {
+    pub fn new(
+        name: impl Into<String>,
+        kind: VpnKind,
+        config_path: impl Into<String>,
+    ) -> Result<Self, VpnError> {
         let name = name.into();
         let config_path = config_path.into();
         if name.trim().is_empty() {
@@ -117,15 +121,21 @@ impl VpnManager {
     }
 
     pub fn get(&self, name: &str) -> Result<&VpnProfile, VpnError> {
-        self.profiles.get(name).ok_or_else(|| VpnError::NotFound(name.to_string()))
+        self.profiles
+            .get(name)
+            .ok_or_else(|| VpnError::NotFound(name.to_string()))
     }
 
     pub fn get_mut(&mut self, name: &str) -> Result<&mut VpnProfile, VpnError> {
-        self.profiles.get_mut(name).ok_or_else(|| VpnError::NotFound(name.to_string()))
+        self.profiles
+            .get_mut(name)
+            .ok_or_else(|| VpnError::NotFound(name.to_string()))
     }
 
     pub fn remove(&mut self, name: &str) -> Result<VpnProfile, VpnError> {
-        self.profiles.remove(name).ok_or_else(|| VpnError::NotFound(name.to_string()))
+        self.profiles
+            .remove(name)
+            .ok_or_else(|| VpnError::NotFound(name.to_string()))
     }
 
     pub fn names(&self) -> Vec<&str> {
@@ -202,7 +212,8 @@ mod tests {
         let mut a = VpnProfile::new("a", VpnKind::OpenVPN, "/a.ovpn").unwrap();
         a.autoconnect = true;
         mgr.add(a).unwrap();
-        mgr.add(VpnProfile::new("b", VpnKind::WireGuard, "/b.conf").unwrap()).unwrap();
+        mgr.add(VpnProfile::new("b", VpnKind::WireGuard, "/b.conf").unwrap())
+            .unwrap();
         // Act
         let auto = mgr.autoconnect();
         // Assert
@@ -214,7 +225,8 @@ mod tests {
     fn test_json_roundtrip_aaa() {
         // Arrange
         let mut mgr = VpnManager::new();
-        mgr.add(VpnProfile::new("home", VpnKind::OpenConnect, "/home.oc").unwrap()).unwrap();
+        mgr.add(VpnProfile::new("home", VpnKind::OpenConnect, "/home.oc").unwrap())
+            .unwrap();
         // Act
         let back = VpnManager::from_json(&mgr.to_json().unwrap()).unwrap();
         // Assert
