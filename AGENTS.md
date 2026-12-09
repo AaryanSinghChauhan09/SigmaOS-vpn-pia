@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-vpn-pia
+# AGENTS.md — SigmaOS-vpn-pia
 
 Machine-readable rules for AI agents working in this repository.
 
