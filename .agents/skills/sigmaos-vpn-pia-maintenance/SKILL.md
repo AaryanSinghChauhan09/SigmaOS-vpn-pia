@@ -1,6 +1,6 @@
 ---
 name: sigmaos-vpn-pia-maintenance
-description: Maintain SigmaOS-vpn-pia (system): VPN manager (PIA-style profiles)
+description: "Maintain SigmaOS-vpn-pia (system): VPN manager (PIA-style profiles)"
 ---
 
 # SigmaOS-vpn-pia Maintenance & Parity Skill
