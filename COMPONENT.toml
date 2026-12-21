@@ -4,3 +4,6 @@ tier = 3
 description = "VPN manager (PIA-style profiles)"
 contracts = ['vpn-pia-manager', 'wireguard-controller', 'killswitch-enforcer']
 upstream_inspirations = ['https://github.com/linuxmint/pia-manager']
+
+[maturity]
+status = "implemented"
