@@ -4,7 +4,7 @@ VPN manager (PIA-style profiles)
 
 ## Overview
 
-`SigmaOS-vpn-pia` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-vpn-pia` — VPN manager (PIA-style profiles). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
