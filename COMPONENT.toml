@@ -5,5 +5,9 @@ description = "VPN manager (PIA-style profiles)"
 contracts = ['vpn-pia-manager', 'wireguard-controller', 'killswitch-enforcer']
 upstream_inspirations = ['https://github.com/linuxmint/pia-manager']
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "implemented"
