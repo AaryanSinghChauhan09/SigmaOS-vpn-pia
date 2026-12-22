@@ -3,7 +3,7 @@ name = "sigmaos_vpn_pia"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS vpn-pia component inspired by Linux Mint / SigmaOS / Arch Linux."
+description = "VPN manager (PIA-style profiles)"
 
 [lib]
 name = "sigmaos_vpn_pia"
