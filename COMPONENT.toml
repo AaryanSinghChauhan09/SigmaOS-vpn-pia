@@ -2,6 +2,7 @@
 name = "SigmaOS-vpn-pia"
 tier = 3
 description = "VPN manager (PIA-style profiles)"
+language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['vpn-pia-manager', 'wireguard-controller', 'killswitch-enforcer']
 upstream_inspirations = ['https://github.com/linuxmint/pia-manager']
@@ -12,3 +13,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
