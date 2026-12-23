@@ -1,7 +1,7 @@
 # SigmaOS-vpn-pia
 
 - **Description:** VPN manager (PIA-style profiles)
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~392 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
